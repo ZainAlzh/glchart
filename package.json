@@ -5,17 +5,32 @@
   "type": "module",
   "license": "MIT OR Apache-2.0",
   "author": "Zain <zain@cohorra.com>",
+  "homepage": "https://zainalzh.github.io/glchart/",
   "repository": {
     "type": "git",
     "url": "https://github.com/ZainAlzh/glchart.git"
   },
+  "keywords": [
+    "webgl2",
+    "chart",
+    "candlestick",
+    "trading",
+    "finance",
+    "monte-carlo",
+    "technical-indicators",
+    "canvas",
+    "typescript",
+    "zero-dependencies"
+  ],
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
   },
-  "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "README.md",
@@ -26,8 +41,9 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "test": "node --test --experimental-transform-types tests/*.test.ts",
-    "build": "tsc -p tsconfig.build.json && vite build -c vite.lib.config.ts",
-    "build:demo": "vite build"
+    "build": "tsc -p tsconfig.build.json && vite build -c vite.lib.config.ts && node scripts/fix-dts.mjs && node scripts/verify-consumer-types.mjs",
+    "build:demo": "vite build",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
