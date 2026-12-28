@@ -1,0 +1,37 @@
+{
+  "name": "glchart",
+  "version": "0.1.0",
+  "description": "Zero-dependency WebGL2 charting and GPU Monte Carlo fan engine in TypeScript.",
+  "type": "module",
+  "license": "MIT OR Apache-2.0",
+  "author": "Zain <zain@cohorra.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZainAlzh/glchart.git"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-transform-types tests/*.test.ts",
+    "build": "tsc -p tsconfig.build.json && vite build -c vite.lib.config.ts",
+    "build:demo": "vite build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2"
+  }
+}

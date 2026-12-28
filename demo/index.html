@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>glchart | WebGL2 Chart &amp; GPU Monte Carlo Fan</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Cpath d='M5 22 L12 15 L17 18 L27 8' stroke='%2338bdf8' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <strong>glchart</strong>
+        <span class="sub">Zero-dependency WebGL2 SDF &amp; GPU Monte Carlo engine</span>
+      </div>
+      <div class="controls">
+        <div class="group" role="group" aria-label="Style">
+          <button data-look="candles" class="active">Candles</button>
+          <button data-look="bars">OHLC</button>
+          <button data-look="line">Line</button>
+        </div>
+        <div class="group" role="group" aria-label="Scale and Theme">
+          <button id="btn-log">Log</button>
+          <button id="btn-theme">Light</button>
+          <button id="btn-backend">2D Fallback</button>
+        </div>
+        <div class="group" role="group" aria-label="Indicators">
+          <button id="ind-ema" class="active">EMA 20</button>
+          <button id="ind-bb" class="active">Bollinger</button>
+          <button id="ind-vwap">VWAP</button>
+          <button id="ind-vp" class="active">Vol Profile</button>
+          <button id="ind-rsi" class="active">RSI 14</button>
+        </div>
+        <div class="group" role="group" aria-label="Monte Carlo Fan">
+          <button id="btn-regime">Morph Regime</button>
+          <button id="btn-vivid">Vivid Paths</button>
+          <button id="btn-ctx-loss" title="Simulate browser GPU context loss and recovery">Reset GL</button>
+        </div>
+        <div class="group" role="group" aria-label="Drawings">
+          <button data-tool="trend">Trend</button>
+          <button data-tool="fib">Fib</button>
+          <button data-tool="zone">Zone</button>
+          <button data-tool="long">Long</button>
+          <button id="btn-clear-draw">Clear</button>
+          <button id="btn-reset">Reset View</button>
+        </div>
+      </div>
+    </header>
+    <main class="stage">
+      <div id="chart"></div>
+    </main>
+    <footer class="hud">
+      <span id="hud-backend">Backend: WebGL2</span>
+      <span id="hud-fps">FPS: --</span>
+      <span id="hud-frame">Frame: -- ms</span>
+      <span id="hud-fbo">FBO bakes: 0 · blits: 0</span>
+      <span id="hud-paths">Paths: 1,024</span>
+      <span class="hint">Drag to pan · Wheel to zoom · Hover right of Now to light crossing paths</span>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
