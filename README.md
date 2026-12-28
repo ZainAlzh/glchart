@@ -46,10 +46,14 @@ npm run build
 npm run build:demo
 ```
 
-Mount `glchart` in any browser app (vanilla TS/JS, React, Vue, Svelte, or Solid):
+Mount `@cohorra/glchart` in any browser app (vanilla TS/JS, React, Vue, Svelte, or Solid):
+
+```sh
+npm install @cohorra/glchart
+```
 
 ```ts
-import { createChart, DARK_THEME } from "glchart";
+import { createChart, DARK_THEME } from "@cohorra/glchart";
 
 const chart = createChart(document.getElementById("chart")!, {
   symbol: "BTC-PERP",

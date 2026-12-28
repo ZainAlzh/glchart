@@ -1,6 +1,9 @@
 {
-  "name": "glchart",
+  "name": "@cohorra/glchart",
   "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Zero-dependency WebGL2 charting and GPU Monte Carlo fan engine in TypeScript.",
   "type": "module",
   "license": "MIT OR Apache-2.0",
@@ -8,7 +11,7 @@
   "homepage": "https://zainalzh.github.io/glchart/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ZainAlzh/glchart.git"
+    "url": "git+https://github.com/ZainAlzh/glchart.git"
   },
   "keywords": [
     "webgl2",

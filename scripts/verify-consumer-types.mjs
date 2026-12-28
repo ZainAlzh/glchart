@@ -32,7 +32,7 @@ import {
   type Drawing,
   type Kind,
   type Paint,
-} from "glchart";
+} from "@cohorra/glchart";
 
 export function verifyConsumer(container: HTMLElement): GlChart {
   const theme: Palette = DARK_THEME;
@@ -93,7 +93,7 @@ export function verifyConsumer(container: HTMLElement): GlChart {
 
 const tmp = mkdtempSync(join(tmpdir(), "glchart-consumer-types-"));
 try {
-  const pkgDir = join(tmp, "node_modules", "glchart");
+  const pkgDir = join(tmp, "node_modules", "@cohorra", "glchart");
   mkdirSync(pkgDir, { recursive: true });
   cpSync(join(ROOT, "package.json"), join(pkgDir, "package.json"));
   cpSync(join(ROOT, "dist"), join(pkgDir, "dist"), { recursive: true });
