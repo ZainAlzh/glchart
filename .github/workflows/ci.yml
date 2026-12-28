@@ -4,14 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   check:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,5 +22,21 @@ jobs:
         run: npm test
       - name: Build library and interactive demo
         run: |
+          npm run build
+          npm run build:demo
+
+  check-macos:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install, typecheck, test, and build
+        run: |
+          npm install
+          npm run typecheck
+          npm test
           npm run build
           npm run build:demo
