@@ -1,6 +1,8 @@
 # glchart
 
-A zero-dependency TypeScript + WebGL2 charting and GPU Monte Carlo fan engine, with a built-in Canvas2D fallback, 12 pure technical indicators, an interactive annotation engine, and a standalone browser demo.
+A zero-dependency TypeScript + WebGL2 charting and GPU Monte Carlo fan engine extracted from [Cohorra Desk](https://app.cohorra.com), with a built-in Canvas2D fallback, 11 pure technical indicators, an interactive annotation engine, and a standalone browser demo.
+
+**[Live interactive WebGL2 demo -> zainalzh.github.io/glchart](https://zainalzh.github.io/glchart/)** · [github.com/ZainAlzh](https://github.com/ZainAlzh)
 
 ![glchart WebGL2 interactive demo showing pixel-aligned candles, Bollinger bands, Volume Profile, RSI, and a 1,024-path GPU Monte Carlo fan with hover-highlighted crossing paths](docs/preview.png)
 
@@ -21,7 +23,7 @@ Standard browser charting libraries draw candles well, but they stall the moment
 - `src/gl.ts`: WebGL2 `Painter`, Canvas2D `Plain` fallback, `roomy()` 256px-quantized resize helper (prevents blank Safari flashes during layout drags), `rgb()` / `mix()` color utilities.
 - `src/words.ts`: Crisp 2D canvas text overlay with width caching and background halos.
 - `src/fan/paths.ts`: `MonteCarloField` computing P10/P25/P75/P90 quantile bands, smooth simulation morphing, first-passage touch probabilities (`touchChance`), hover crossing path subsets (`lightCrossing`), and Gaussian terminal KDE density (`terminalDensity`).
-- `src/indicators/studies.ts`: 12 pure zero-dependency indicators (`sma`, `ema`, `rsi`, `macd`, `atr`, `bollinger`, `donchian`, `stochastic`, `supertrend`, `vwap`, `dayStart`, and `profile` with POC + 70% value area).
+- `src/indicators/studies.ts`: 11 pure zero-dependency technical indicators (`sma`, `ema`, `rsi`, `macd`, `atr`, `bollinger`, `donchian`, `stochastic`, `supertrend`, `vwap`, and `profile` with POC + 70% value area) plus a `dayStart` UTC session-boundary helper.
 - `src/drawings/`: Framework-agnostic annotation engine (12 tools: `trend`, `ray`, `level`, `moment`, `zone`, `channel`, `fib`, `measure`, `long`, `short`, `note`, `gate`) with linear and log-scale hit-testing, OHLC magnet snapping, undo/redo, and cross-tab storage sync.
 - `src/chart.ts`: High-level imperative `createChart(container, options)` controller wiring candles/bars/line, indicators, RSI sub-pane, GPU Monte Carlo fan, probability ruler, KDE silhouette, drawings, pan/zoom/pinch gestures, telemetry, and `exportPNG()`.
 - `demo/`: Interactive Vite playground running synthetic jump-diffusion OHLCV + 1,024-path Monte Carlo regimes with live FPS, frame-time, and FBO bake telemetry.
